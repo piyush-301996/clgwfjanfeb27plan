@@ -1,0 +1,1297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17241f">
+  <title>Wood Furniture | Production Plan Jan–Feb 2027</title>
+  <script>
+    try {
+      if (localStorage.getItem("wood-furniture-theme") === "dark") {
+        document.documentElement.dataset.theme = "dark";
+      }
+    } catch (error) {
+      document.documentElement.dataset.theme = "light";
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d2924;
+      --muted: #78827c;
+      --paper: #f5f6f2;
+      --white: #fff;
+      --line: #e8ebe5;
+      --surface-subtle: #f8f9f6;
+      --surface-warm: #fbfaf6;
+      --surface-hover: #fafbf9;
+      --header-surface: rgba(255,255,255,.82);
+      --text-strong: #39453e;
+      --text-body: #47534b;
+      --text-label: #77827a;
+      --text-note: #929b94;
+      --text-secondary: #647168;
+      --text-footer: #909a92;
+      --text-footer-link: #5a7663;
+      --text-table-footer: #879189;
+      --text-page: #6e7971;
+      --text-page-button: #566259;
+      --text-buyer: #6b776f;
+      --text-toolbar: #39463f;
+      --text-period: #74694e;
+      --text-error: #62453d;
+      --line-table: #e9ece7;
+      --line-row: #f0f2ee;
+      --line-control: #e3e7e1;
+      --line-period: #e8e8de;
+      --period-surface: #fbfaf6;
+      --green: #1d624b;
+      --green-dark: #174535;
+      --green-pale: #e8f1eb;
+      --gold: #c89851;
+      --sidebar: #17241f;
+      --sidebar-muted: #a4b0a9;
+      --shadow: 0 14px 36px rgba(28, 43, 35, .055);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #e4ece6;
+      --muted: #a3b0a7;
+      --paper: #121b16;
+      --white: #1c2922;
+      --line: #304037;
+      --surface-subtle: #202d26;
+      --surface-warm: #26332c;
+      --surface-hover: #24352b;
+      --header-surface: rgba(24,36,29,.94);
+      --text-strong: #dce7df;
+      --text-body: #c1cdc4;
+      --text-label: #a3b1a7;
+      --text-note: #9baa9f;
+      --text-secondary: #b7c5bb;
+      --text-footer: #9aaa9f;
+      --text-footer-link: #9bc6a5;
+      --text-table-footer: #9aaa9f;
+      --text-page: #b2c0b7;
+      --text-page-button: #c4d2c9;
+      --text-buyer: #b1c0b6;
+      --text-toolbar: #d5e0d8;
+      --text-period: #e1ca9f;
+      --text-error: #f0b5a2;
+      --line-table: #34443a;
+      --line-row: #2b3a31;
+      --line-control: #405248;
+      --line-period: #475247;
+      --period-surface: #28332b;
+      --green: #91c6a1;
+      --green-dark: #a8d7b6;
+      --green-pale: #293d30;
+      --gold: #d7ae70;
+      --sidebar: #0d1511;
+      --sidebar-muted: #9aaa9f;
+      --shadow: 0 14px 36px rgba(0,0,0,.2);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 14px/1.5 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+
+    .app-shell { display: flex; min-height: 100vh; }
+
+    .sidebar {
+      position: fixed;
+      z-index: 4;
+      inset: 0 auto 0 0;
+      display: flex;
+      width: 252px;
+      flex-direction: column;
+      padding: 27px 18px 20px;
+      background: var(--sidebar);
+      color: white;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 1px 9px 31px;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 39px;
+      height: 39px;
+      place-items: center;
+      border: 1px solid rgba(218, 191, 145, .5);
+      border-radius: 12px;
+      color: #e0c397;
+      font: 20px Georgia, serif;
+    }
+
+    .brand-name { font: 16px Georgia, "Times New Roman", serif; letter-spacing: .015em; }
+    .brand-caption { margin-top: 3px; color: var(--sidebar-muted); font-size: 10px; letter-spacing: .15em; text-transform: uppercase; }
+    .nav-label { padding: 0 11px 10px; color: #84928a; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .nav-list { display: grid; gap: 5px; }
+
+    .nav-button {
+      display: flex;
+      width: 100%;
+      min-height: 45px;
+      align-items: center;
+      gap: 11px;
+      padding: 0 12px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: #b6c0ba;
+      text-align: left;
+      transition: background .16s ease, color .16s ease;
+    }
+
+    .nav-button:hover { background: rgba(255,255,255,.055); color: white; }
+    .nav-button.active { border-color: rgba(203, 224, 210, .08); background: #24372e; color: #f5f8f5; }
+    .nav-icon { display: grid; width: 22px; place-items: center; color: #b7c5bc; }
+    .nav-button.active .nav-icon { color: #9dc6a9; }
+    .nav-icon svg { width: 18px; height: 18px; }
+
+    .sidebar-spacer { flex: 1; }
+
+    .division-card {
+      margin: 15px 3px 0;
+      padding: 15px 14px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 10px;
+      background: rgba(255,255,255,.035);
+    }
+
+    .division-card span { display: block; color: #97a69d; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+    .division-card strong { display: block; margin-top: 5px; font-size: 13px; font-weight: 500; }
+    .division-card small { display: block; margin-top: 3px; color: #97a69d; font-size: 11px; }
+
+    main { width: calc(100% - 252px); min-width: 0; margin-left: 252px; }
+
+    .topbar {
+      display: flex;
+      min-height: 70px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 42px;
+      border-bottom: 1px solid var(--line);
+      background: var(--header-surface);
+    }
+
+    .breadcrumbs { color: var(--muted); font-size: 12px; }
+    .breadcrumbs strong { color: var(--text-strong); font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 15px; }
+    .period-tag { padding: 7px 11px; border: 1px solid var(--line-period); border-radius: 6px; background: var(--period-surface); color: var(--text-period); font-size: 11px; font-weight: 600; }
+    .topbar-divider { width: 1px; height: 22px; background: var(--line); }
+    .company-label { color: #59645d; font-size: 12px; font-weight: 600; }
+    :root[data-theme="dark"] .company-label { color: #bdc9c1; }
+
+    .theme-toggle {
+      display: inline-flex;
+      min-height: 34px;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--white);
+      color: var(--text-strong);
+      font-size: 11px;
+      font-weight: 600;
+      transition: background .16s ease, border-color .16s ease, color .16s ease;
+    }
+
+    .theme-toggle:hover { border-color: var(--green); color: var(--green); }
+    .theme-toggle svg { width: 15px; height: 15px; }
+    .theme-icon-moon { display: none; }
+    :root[data-theme="dark"] .theme-icon-sun { display: none; }
+    :root[data-theme="dark"] .theme-icon-moon { display: block; }
+
+    .content { width: min(1440px, 100%); margin: 0 auto; padding: 32px 42px 44px; }
+
+    .eyebrow { display: flex; align-items: center; gap: 8px; color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { width: 18px; height: 1px; background: var(--gold); content: ""; }
+
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: 180px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      overflow: hidden;
+      margin-top: 14px;
+      padding: 28px 34px;
+      border: 1px solid #243b30;
+      border-radius: 11px;
+      background:
+        radial-gradient(ellipse at 86% 30%, rgba(108,144,111,.19), transparent 34%),
+        linear-gradient(112deg, #1d3329 0%, #203c2e 59%, #263b2f 100%);
+      box-shadow: 0 14px 30px rgba(25,49,36,.12);
+      color: white;
+    }
+
+    .hero::after {
+      position: absolute;
+      top: -91px;
+      right: 12%;
+      width: 280px;
+      height: 280px;
+      border: 1px solid rgba(213,192,154,.16);
+      border-radius: 50%;
+      box-shadow: 0 0 0 35px rgba(255,255,255,.018), 0 0 0 70px rgba(255,255,255,.015);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-copy { position: relative; z-index: 1; }
+    .hero .eyebrow { color: #c4d5c7; }
+    .hero h1 { margin: 10px 0 8px; font: 34px/1.14 Georgia, "Times New Roman", serif; letter-spacing: -.025em; }
+    .hero p { margin: 0; color: #c3cec6; font-size: 13px; }
+    .hero-side { position: relative; z-index: 1; display: grid; justify-items: end; gap: 14px; }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border: 1px solid rgba(214,231,217,.2);
+      border-radius: 20px;
+      background: rgba(255,255,255,.07);
+      color: #e0e9e1;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #7dcc91; box-shadow: 0 0 0 3px rgba(125,204,145,.13); }
+    .live-dot.error { background: #e3a18a; box-shadow: 0 0 0 3px rgba(227,161,138,.12); }
+
+    .refresh-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border: 1px solid rgba(255,255,255,.23);
+      border-radius: 6px;
+      background: rgba(255,255,255,.09);
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      transition: background .15s ease;
+    }
+
+    .refresh-button:hover { background: rgba(255,255,255,.16); }
+    .refresh-button:disabled { cursor: wait; opacity: .7; }
+    .refresh-button svg { width: 14px; height: 14px; }
+
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin: 28px 0 13px; }
+    .section-heading h2 { margin: 0; font: 22px Georgia, "Times New Roman", serif; letter-spacing: -.015em; }
+    .section-heading p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .updated-label { color: var(--muted); font-size: 11px; text-align: right; }
+
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+
+    .metric-card {
+      position: relative;
+      min-height: 105px;
+      overflow: hidden;
+      padding: 16px 17px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--white);
+      box-shadow: 0 3px 12px rgba(28,43,35,.025);
+    }
+
+    .metric-top { display: flex; align-items: center; justify-content: space-between; gap: 9px; }
+    .metric-label { color: var(--muted); font-size: 11px; }
+    .metric-icon { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 8px; background: var(--green-pale); color: var(--green); }
+    .metric-icon svg { width: 15px; height: 15px; }
+    .metric-value { margin-top: 7px; font-size: 24px; font-weight: 650; letter-spacing: -.045em; line-height: 1.2; }
+    .metric-note { margin-top: 3px; color: var(--text-note); font-size: 10px; }
+
+    .plan-section { margin-top: 29px; }
+    .plan-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 13px; }
+    .plan-heading h2 { margin: 0; font: 22px Georgia, "Times New Roman", serif; letter-spacing: -.015em; }
+    .plan-heading p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .plan-count { padding: 5px 9px; border: 1px solid var(--line); border-radius: 5px; background: var(--white); color: var(--text-secondary); font-size: 11px; white-space: nowrap; }
+
+    .table-card { overflow: hidden; border: 1px solid var(--line); border-radius: 9px; background: var(--white); box-shadow: var(--shadow); }
+    .table-toolbar { display: flex; min-height: 65px; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+    .toolbar-title { display: flex; align-items: center; gap: 9px; color: var(--text-toolbar); font-size: 12px; font-weight: 650; }
+    .toolbar-mark { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+    .toolbar-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: end; gap: 8px; }
+
+    .search-wrap { position: relative; }
+    .search-wrap svg { position: absolute; top: 50%; left: 10px; width: 15px; height: 15px; color: #849087; transform: translateY(-50%); pointer-events: none; }
+    :root[data-theme="dark"] .search-wrap svg { color: #aab8ae; }
+    .search-input, .buyer-select {
+      height: 34px;
+      border: 1px solid var(--line-control);
+      border-radius: 6px;
+      outline: none;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 11px;
+    }
+
+    .search-input { width: 210px; padding: 0 10px 0 32px; }
+    .buyer-select { max-width: 180px; padding: 0 28px 0 10px; }
+    .search-input:focus, .buyer-select:focus { border-color: #9cbeaa; box-shadow: 0 0 0 3px rgba(63,132,90,.08); }
+
+    .table-scroll { overflow: auto; max-height: 520px; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 11px; white-space: nowrap; }
+    thead th { position: sticky; z-index: 1; top: 0; padding: 7px 9px; border-bottom: 1px solid var(--line-table); background: var(--surface-subtle); color: var(--text-label); font-size: 9px; font-weight: 700; letter-spacing: .06em; text-align: left; text-transform: uppercase; }
+    .header-content { display: flex; min-height: 27px; align-items: center; justify-content: space-between; gap: 7px; }
+    .header-label { overflow: hidden; text-overflow: ellipsis; }
+    thead th[data-sort] { cursor: pointer; }
+    thead th[data-sort]:hover { color: var(--green); }
+    .column-filter-button { display: grid; width: 23px; height: 23px; flex: 0 0 23px; place-items: center; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--muted); }
+    .column-filter-button:hover, .column-filter-button.active { border-color: var(--line); background: var(--white); color: var(--green); }
+    .column-filter-button svg { width: 13px; height: 13px; }
+    tbody td { max-width: 290px; overflow: hidden; padding: 11px 13px; border-bottom: 1px solid var(--line-row); color: var(--text-body); text-overflow: ellipsis; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: var(--surface-hover); }
+    td.quantity { color: var(--green-dark); font-variant-numeric: tabular-nums; text-align: right; }
+    td.total { color: var(--green-dark); font-weight: 700; }
+    th.numeric { text-align: right; }
+    td.buyer { color: var(--text-buyer); }
+    .empty-state, .error-state { padding: 40px 18px; color: var(--muted); text-align: center; }
+    .error-state strong { display: block; margin-bottom: 5px; color: var(--text-error); font-size: 13px; }
+    .table-footer { display: flex; min-height: 51px; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 15px; border-top: 1px solid var(--line); color: var(--text-table-footer); font-size: 10px; }
+    .pagination { display: flex; align-items: center; gap: 6px; }
+    .page-button { width: 28px; height: 27px; border: 1px solid var(--line); border-radius: 5px; background: var(--white); color: var(--text-page-button); font-size: 12px; }
+    .page-button:hover:not(:disabled) { border-color: #9db9a5; color: var(--green); }
+    .page-button:disabled { cursor: default; opacity: .42; }
+    .page-label { min-width: 55px; color: var(--text-page); text-align: center; }
+
+    .footer-note { margin-top: 16px; color: var(--text-footer); font-size: 10px; text-align: center; }
+    .footer-note a { color: var(--text-footer-link); text-decoration: none; }
+    .footer-note a:hover { text-decoration: underline; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
+
+    .column-filter-panel {
+      position: fixed;
+      z-index: 10;
+      display: flex;
+      width: min(290px, calc(100vw - 24px));
+      max-height: min(420px, calc(100vh - 24px));
+      flex-direction: column;
+      overflow: hidden;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      color: var(--ink);
+    }
+
+    .column-filter-panel[hidden] { display: none; }
+    .filter-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .filter-panel-title { overflow: hidden; font-size: 12px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+    .filter-panel-close { display: grid; width: 25px; height: 25px; flex: 0 0 25px; place-items: center; border: 0; border-radius: 5px; background: transparent; color: var(--muted); font-size: 18px; line-height: 1; }
+    .filter-panel-close:hover { background: var(--surface-hover); color: var(--ink); }
+    .filter-search { width: 100%; height: 34px; padding: 0 9px; border: 1px solid var(--line-control); border-radius: 6px; outline: none; background: var(--white); color: var(--ink); font-size: 11px; }
+    .filter-search:focus { border-color: #9cbeaa; box-shadow: 0 0 0 3px rgba(63,132,90,.08); }
+    .filter-selection-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 0 7px; }
+    .filter-selection-count { color: var(--muted); font-size: 10px; }
+    .filter-action-link { padding: 2px 0; border: 0; background: transparent; color: var(--green); font-size: 10px; font-weight: 600; }
+    .filter-action-link:hover { text-decoration: underline; }
+    .filter-values { min-height: 64px; overflow: auto; padding: 3px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .filter-value-option { display: flex; min-height: 29px; align-items: center; gap: 8px; padding: 4px 5px; border-radius: 4px; color: var(--text-body); font-size: 11px; cursor: pointer; }
+    .filter-value-option:hover { background: var(--surface-hover); }
+    .filter-value-option input { width: 13px; height: 13px; accent-color: var(--green); }
+    .filter-value-option span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .filter-no-values { padding: 12px 5px; color: var(--muted); font-size: 11px; text-align: center; }
+    .filter-panel-footer { display: flex; justify-content: space-between; gap: 8px; padding-top: 11px; }
+    .filter-footer-button { min-height: 31px; padding: 0 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--white); color: var(--text-strong); font-size: 10px; font-weight: 600; }
+    .filter-footer-button:hover { border-color: var(--green); color: var(--green); }
+    .filter-footer-button.primary { border-color: var(--green); background: var(--green); color: #fff; }
+    .filter-footer-button.primary:hover { opacity: .9; }
+
+    @media (max-width: 1080px) {
+      .content { padding-right: 28px; padding-left: 28px; }
+      .topbar { padding-right: 28px; padding-left: 28px; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      .sidebar { position: sticky; inset: 0 auto 0 0; width: 65px; min-width: 65px; height: 100vh; padding: 17px 9px 12px; }
+      .brand { justify-content: center; padding: 0 0 26px; }
+      .brand-copy, .nav-label, .nav-text, .division-card { display: none; }
+      .brand-mark { width: 39px; height: 39px; }
+      .nav-button { min-height: 43px; justify-content: center; padding: 0; }
+      .nav-icon { width: auto; }
+      main { width: calc(100% - 65px); margin-left: 0; }
+      .topbar { min-height: 58px; padding: 0 18px; }
+      .content { padding: 24px 18px 32px; }
+      .hero { min-height: 180px; align-items: flex-start; padding: 23px 20px; }
+      .hero h1 { max-width: 390px; font-size: 28px; }
+      .hero-side { gap: 9px; }
+      .company-label { display: none; }
+      .topbar-divider { display: none; }
+    }
+
+    @media (max-width: 540px) {
+      .topbar { gap: 8px; padding: 0 12px; }
+      .breadcrumbs { font-size: 10px; }
+      .period-tag { padding: 6px 7px; font-size: 9px; }
+      .theme-toggle { width: 32px; min-height: 32px; padding: 0; }
+      .theme-toggle-label { display: none; }
+      .content { padding: 19px 12px 25px; }
+      .hero { display: block; padding: 20px 17px; }
+      .hero h1 { font-size: 25px; }
+      .hero p { max-width: 270px; font-size: 12px; }
+      .hero-side { display: flex; justify-content: space-between; margin-top: 18px; }
+      .live-badge { font-size: 10px; }
+      .refresh-button { padding: 8px 10px; }
+      .section-heading, .plan-heading { align-items: start; }
+      .section-heading h2, .plan-heading h2 { font-size: 20px; }
+      .updated-label { max-width: 125px; font-size: 9px; }
+      .metrics { gap: 9px; }
+      .metric-card { min-height: 97px; padding: 12px; }
+      .metric-label { font-size: 10px; }
+      .metric-value { font-size: 21px; }
+      .metric-note { font-size: 9px; }
+      .metric-icon { width: 25px; height: 25px; }
+      .table-toolbar { align-items: flex-start; flex-direction: column; padding: 12px; }
+      .toolbar-controls { width: 100%; justify-content: stretch; }
+      .search-wrap { flex: 1; min-width: 120px; }
+      .search-input { width: 100%; }
+      .buyer-select { max-width: 145px; }
+      .plan-count { font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">C</div>
+        <div class="brand-copy">
+          <div class="brand-name">C L Gupta Exports</div>
+          <div class="brand-caption">Production office</div>
+        </div>
+      </div>
+      <div class="nav-label">Production planning</div>
+      <nav class="nav-list" aria-label="Production plans">
+        <button class="nav-button active" type="button" data-plan="window" aria-current="page" title="Window-wise plan">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="4.5" width="17" height="16" rx="2"/><path d="M7.5 2.8v3.4m9-3.4v3.4M3.5 9.5h17M8 13h3m-3 4h3m3-4h2m-2 4h2"/></svg></span>
+          <span class="nav-text">Window-wise plan</span>
+        </button>
+        <button class="nav-button" type="button" data-plan="po" title="PO-wise plan">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4m-9 4h6m-6 3.5h6m-6 3.5h4"/></svg></span>
+          <span class="nav-text">PO-wise plan</span>
+        </button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="division-card">
+        <span>Division</span>
+        <strong>Wood Furniture</strong>
+        <small>Moradabad, India</small>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div class="breadcrumbs">Planning <span aria-hidden="true">/</span> <strong>Wood Furniture</strong></div>
+        <div class="topbar-right">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme">
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.4 1.4M6.7 17.3l-1.4 1.4m13.4 0-1.4-1.4M6.7 6.7 5.3 5.3"/></svg>
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z"/></svg>
+            <span class="theme-toggle-label" id="theme-toggle-label">Dark mode</span>
+          </button>
+          <span class="period-tag">JAN — FEB 2027</span>
+          <span class="topbar-divider" aria-hidden="true"></span>
+          <span class="company-label">C L Gupta Exports Ltd</span>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="eyebrow">Central production planner</div>
+        <section class="hero" aria-labelledby="page-title">
+          <div class="hero-copy">
+            <div class="eyebrow">Wood furniture division</div>
+            <h1 id="page-title">Production plan<br>Jan – Feb 2027</h1>
+            <p>A clear view of what’s planned, by delivery window and purchase order.</p>
+          </div>
+          <div class="hero-side">
+            <div class="live-badge" id="connection-status" role="status"><span class="live-dot" id="connection-dot"></span><span id="connection-text">Connecting to Google Sheets</span></div>
+            <button class="refresh-button" id="refresh-button" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/></svg>
+              Refresh plan
+            </button>
+          </div>
+        </section>
+
+        <section aria-labelledby="overview-title">
+          <div class="section-heading">
+            <div>
+              <h2 id="overview-title">Plan at a glance</h2>
+              <p>Current totals from the selected production plan</p>
+            </div>
+            <div class="updated-label" id="updated-label">Waiting for sheet data</div>
+          </div>
+          <div class="metrics" id="metrics" aria-live="polite"></div>
+        </section>
+
+        <section class="plan-section" aria-labelledby="plan-title">
+          <div class="plan-heading">
+            <div>
+              <h2 id="plan-title">Window-wise plan</h2>
+              <p id="plan-description">Production quantities arranged by delivery window</p>
+            </div>
+            <span class="plan-count" id="plan-count">Loading rows…</span>
+          </div>
+          <div class="table-card">
+            <div class="table-toolbar">
+              <div class="toolbar-title"><span class="toolbar-mark"></span><span id="table-caption">Window-wise production schedule</span></div>
+              <div class="toolbar-controls">
+                <label class="search-wrap">
+                  <span class="sr-only">Search this plan</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+                  <input class="search-input" id="search-input" type="search" placeholder="Search SKU, item, buyer…" autocomplete="off">
+                </label>
+                <label>
+                  <span class="sr-only">Filter by buyer</span>
+                  <select class="buyer-select" id="buyer-select" aria-label="Filter by buyer">
+                    <option value="">All buyers</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <div class="table-scroll" id="table-scroll" tabindex="0" aria-label="Scrollable production plan table">
+              <table>
+                <thead id="table-head"></thead>
+                <tbody id="table-body"></tbody>
+              </table>
+              <div class="empty-state" id="empty-state" hidden></div>
+              <div class="error-state" id="error-state" hidden></div>
+            </div>
+            <div class="table-footer">
+              <span id="result-count">Loading plan data…</span>
+              <div class="pagination" aria-label="Table pagination">
+                <button class="page-button" id="previous-page" type="button" aria-label="Previous page" disabled>‹</button>
+                <span class="page-label" id="page-label">Page 1</span>
+                <button class="page-button" id="next-page" type="button" aria-label="Next page" disabled>›</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="footer-note">Live data from <a href="https://docs.google.com/spreadsheets/d/1YP5_laeNSJd1dEjLPWz2DeIHVdrN__BnDIfI4Y-TvOc/edit?gid=402959834#gid=402959834" target="_blank" rel="noreferrer">C L Gupta Exports production plan</a> · Jan–Feb 2027</div>
+      </div>
+    </main>
+  </div>
+
+  <div class="column-filter-panel" id="column-filter-panel" role="dialog" aria-modal="false" aria-labelledby="filter-panel-title" hidden>
+    <div class="filter-panel-heading">
+      <div class="filter-panel-title" id="filter-panel-title">Filter column</div>
+      <button class="filter-panel-close" id="filter-panel-close" type="button" aria-label="Close filter">×</button>
+    </div>
+    <label class="sr-only" for="filter-search">Search values</label>
+    <input class="filter-search" id="filter-search" type="search" placeholder="Search values…" autocomplete="off">
+    <div class="filter-selection-actions">
+      <span class="filter-selection-count" id="filter-selection-count">All values selected</span>
+      <span>
+        <button class="filter-action-link" id="select-visible" type="button">Select visible</button>
+        <button class="filter-action-link" id="clear-visible" type="button">Clear visible</button>
+      </span>
+    </div>
+    <div class="filter-values" id="filter-values" role="group" aria-label="Column values"></div>
+    <div class="filter-panel-footer">
+      <button class="filter-footer-button" id="clear-column-filter" type="button">Clear filter</button>
+      <button class="filter-footer-button primary" id="apply-column-filter" type="button">Apply filter</button>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    const SHEET_ID = "1YP5_laeNSJd1dEjLPWz2DeIHVdrN__BnDIfI4Y-TvOc";
+    const PAGE_SIZE = 12;
+    const PLANS = {
+      window: {
+        sheet: "Window wise",
+        title: "Window-wise plan",
+        description: "Production quantities arranged by delivery window",
+        caption: "Window-wise production schedule",
+        sourceUrl: "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/edit?gid=402959834#gid=402959834"
+      },
+      po: {
+        sheet: "PO Wise plan",
+        title: "PO-wise plan",
+        description: "Purchase order lines, quantities and buyer delivery dates",
+        caption: "Purchase order production schedule",
+        sourceUrl: "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/edit"
+      }
+    };
+
+    const state = {
+      activePlan: "window",
+      data: { window: null, po: null },
+      errors: { window: null, po: null },
+      search: "",
+      buyer: "",
+      sort: null,
+      sortDirection: 1,
+      columnFilters: { window: {}, po: {} },
+      openFilter: null,
+      page: 1,
+      loading: false
+    };
+
+    const numberFormat = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
+    const icons = {
+      units: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4.5 7.7 7.5 4.2 7.5-4.2M12 12v8.5"/></svg>',
+      lines: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 4h13M7 9h13M7 14h13M7 19h8"/><path d="M3.5 4h.01M3.5 9h.01M3.5 14h.01M3.5 19h.01"/></svg>',
+      sku: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="m4.5 7.8 7.5 4.3 7.5-4.3M12 12v8.5M8 5.3l8 4.5"/></svg>',
+      windows: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="4.5" width="17" height="16" rx="2"/><path d="M7.5 2.8v3.4m9-3.4v3.4M3.5 9.5h17M8 13h3m-3 4h3m3-4h2"/></svg>'
+    };
+
+    const elements = {
+      status: document.getElementById("connection-text"),
+      statusDot: document.getElementById("connection-dot"),
+      themeToggle: document.getElementById("theme-toggle"),
+      themeToggleLabel: document.getElementById("theme-toggle-label"),
+      refresh: document.getElementById("refresh-button"),
+      metrics: document.getElementById("metrics"),
+      updated: document.getElementById("updated-label"),
+      filterPanel: document.getElementById("column-filter-panel"),
+      filterPanelTitle: document.getElementById("filter-panel-title"),
+      filterPanelClose: document.getElementById("filter-panel-close"),
+      filterSearch: document.getElementById("filter-search"),
+      filterValues: document.getElementById("filter-values"),
+      filterSelectionCount: document.getElementById("filter-selection-count"),
+      selectVisible: document.getElementById("select-visible"),
+      clearVisible: document.getElementById("clear-visible"),
+      clearColumnFilter: document.getElementById("clear-column-filter"),
+      applyColumnFilter: document.getElementById("apply-column-filter"),
+      planTitle: document.getElementById("plan-title"),
+      planDescription: document.getElementById("plan-description"),
+      planCount: document.getElementById("plan-count"),
+      tableCaption: document.getElementById("table-caption"),
+      search: document.getElementById("search-input"),
+      buyer: document.getElementById("buyer-select"),
+      tableHead: document.getElementById("table-head"),
+      tableBody: document.getElementById("table-body"),
+      empty: document.getElementById("empty-state"),
+      error: document.getElementById("error-state"),
+      resultCount: document.getElementById("result-count"),
+      pageLabel: document.getElementById("page-label"),
+      previous: document.getElementById("previous-page"),
+      next: document.getElementById("next-page")
+    };
+
+    function applyTheme(theme) {
+      const isDark = theme === "dark";
+      const nextTheme = isDark ? "dark" : "light";
+      document.documentElement.dataset.theme = nextTheme;
+      document.querySelector('meta[name="theme-color"]').content = isDark ? "#121b16" : "#17241f";
+      elements.themeToggle.setAttribute("aria-pressed", String(isDark));
+      elements.themeToggleLabel.textContent = isDark ? "Light mode" : "Dark mode";
+      elements.themeToggle.setAttribute("aria-label", "Switch to " + (isDark ? "light" : "dark") + " theme");
+      elements.themeToggle.title = "Switch to " + (isDark ? "light" : "dark") + " theme";
+      try {
+        localStorage.setItem("wood-furniture-theme", nextTheme);
+      } catch (error) {
+        console.warn("Theme changed for this session, but the preference could not be saved.", error);
+      }
+    }
+
+    function parseCsv(csv) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let quoted = false;
+
+      for (let i = 0; i < csv.length; i += 1) {
+        const char = csv[i];
+        if (quoted) {
+          if (char === '"' && csv[i + 1] === '"') {
+            field += '"';
+            i += 1;
+          } else if (char === '"') {
+            quoted = false;
+          } else {
+            field += char;
+          }
+        } else if (char === '"') {
+          quoted = true;
+        } else if (char === ",") {
+          row.push(field);
+          field = "";
+        } else if (char === "\n" || char === "\r") {
+          if (char === "\r" && csv[i + 1] === "\n") i += 1;
+          row.push(field);
+          if (row.some(function (value) { return value.trim() !== ""; })) rows.push(row);
+          row = [];
+          field = "";
+        } else {
+          field += char;
+        }
+      }
+      if (field !== "" || row.length) {
+        row.push(field);
+        if (row.some(function (value) { return value.trim() !== ""; })) rows.push(row);
+      }
+
+      if (!rows.length) throw new Error("The selected sheet has no data.");
+      const headers = rows[0].map(function (header, index) {
+        return (index === 0 ? header.replace(/^\uFEFF/, "") : header).trim();
+      });
+      if (headers.length < 2) throw new Error("The sheet data could not be read. Check the sheet tab and its sharing settings.");
+      return rows.slice(1).map(function (values) {
+        const record = {};
+        headers.forEach(function (header, index) { record[header] = (values[index] || "").trim(); });
+        return record;
+      }).filter(function (record) {
+        return Object.keys(record).some(function (key) { return record[key] !== ""; });
+      });
+    }
+
+    async function fetchPlan(planKey) {
+      const plan = PLANS[planKey];
+      if (window.google && window.google.script && window.google.script.run) {
+        return new Promise(function (resolve, reject) {
+          const runner = window.google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler(function (error) {
+              reject(new Error(error && error.message ? error.message : String(error)));
+            });
+          if (planKey === "window") runner.getWindowWisePlan();
+          else if (planKey === "po") runner.getPoWisePlan();
+          else reject(new Error("Unknown production plan: " + planKey));
+        });
+      }
+
+      const endpoint = "https://docs.google.com/spreadsheets/d/" + SHEET_ID +
+        "/gviz/tq?tqx=out:csv&sheet=" + encodeURIComponent(plan.sheet);
+      const response = await fetch(endpoint, { cache: "no-store" });
+      if (!response.ok) throw new Error("Google Sheets returned HTTP " + response.status + ".");
+      const csv = await response.text();
+      if (/^\s*<!doctype html|^\s*<html/i.test(csv)) {
+        throw new Error("Google Sheets returned a page instead of data. Make sure the workbook is shared with anyone who has the link.");
+      }
+      return parseCsv(csv);
+    }
+
+    async function refreshPlans() {
+      if (state.loading) return;
+      state.loading = true;
+      elements.refresh.disabled = true;
+      elements.status.textContent = "Refreshing from Google Sheets";
+      elements.statusDot.classList.remove("error");
+      try {
+        const results = await Promise.allSettled([fetchPlan("window"), fetchPlan("po")]);
+        ["window", "po"].forEach(function (key, index) {
+          const result = results[index];
+          if (result.status === "fulfilled") {
+            state.data[key] = result.value;
+            state.errors[key] = null;
+          } else {
+            state.errors[key] = result.reason instanceof Error ? result.reason.message : String(result.reason);
+          }
+        });
+        const loaded = Object.keys(state.data).filter(function (key) { return state.data[key] !== null; }).length;
+        const failed = Object.keys(state.errors).filter(function (key) { return state.errors[key] !== null; }).length;
+        if (!loaded) {
+          elements.status.textContent = "Unable to connect";
+          elements.statusDot.classList.add("error");
+        } else if (failed) {
+          elements.status.textContent = "One plan needs attention";
+          elements.statusDot.classList.add("error");
+        } else {
+          elements.status.textContent = "Connected to Google Sheets";
+          elements.statusDot.classList.remove("error");
+        }
+        elements.updated.textContent = failed
+          ? "Refresh incomplete — check plan status"
+          : "Synced " + new Intl.DateTimeFormat("en", { hour: "numeric", minute: "2-digit" }).format(new Date());
+      } finally {
+        state.loading = false;
+        elements.refresh.disabled = false;
+        render();
+      }
+    }
+
+    function getBuyerColumn(headers) {
+      return headers.find(function (header) { return header.toLowerCase() === "buyer codes"; }) ||
+        headers.find(function (header) { return header.toLowerCase() === "buyer code"; }) || null;
+    }
+
+    function getSkuColumn(headers) {
+      return headers.find(function (header) { return header.toLowerCase() === "sku #"; }) || null;
+    }
+
+    function getQuantityColumn(headers) {
+      return headers.find(function (header) { return header.toLowerCase() === "grand total"; }) ||
+        headers.find(function (header) { return header.toLowerCase() === "po qty"; }) || null;
+    }
+
+    function quantityValue(value) {
+      const parsed = Number(String(value || "").replace(/,/g, ""));
+      return Number.isFinite(parsed) ? parsed : 0;
+    }
+
+    function getPlanSummary(planKey) {
+      const rows = state.data[planKey] || [];
+      if (!rows.length) return null;
+      const headers = Object.keys(rows[0]);
+      const quantityColumn = getQuantityColumn(headers);
+      const skuColumn = getSkuColumn(headers);
+      const buyerColumn = getBuyerColumn(headers);
+      const windowHeaders = headers.filter(function (header) { return /\b(?:JAN|FEB)\s+W-\d+\b/i.test(header); });
+      const total = rows.reduce(function (sum, row) { return sum + quantityValue(quantityColumn ? row[quantityColumn] : ""); }, 0);
+      const uniqueSkus = skuColumn
+        ? new Set(rows.map(function (row) { return row[skuColumn]; }).filter(Boolean)).size
+        : rows.length;
+      const buyerCount = buyerColumn
+        ? new Set(rows.map(function (row) { return row[buyerColumn]; }).filter(Boolean)).size
+        : 0;
+      return { rows: rows, headers: headers, quantityColumn: quantityColumn, skuCount: uniqueSkus, buyerCount: buyerCount, total: total, windowHeaders: windowHeaders };
+    }
+
+    function buildMetric(label, value, note, icon) {
+      const card = document.createElement("article");
+      card.className = "metric-card";
+      const top = document.createElement("div");
+      top.className = "metric-top";
+      const labelElement = document.createElement("span");
+      labelElement.className = "metric-label";
+      labelElement.textContent = label;
+      const iconElement = document.createElement("span");
+      iconElement.className = "metric-icon";
+      iconElement.setAttribute("aria-hidden", "true");
+      iconElement.innerHTML = icon;
+      top.append(labelElement, iconElement);
+      const valueElement = document.createElement("div");
+      valueElement.className = "metric-value";
+      valueElement.textContent = value;
+      const noteElement = document.createElement("div");
+      noteElement.className = "metric-note";
+      noteElement.textContent = note;
+      card.append(top, valueElement, noteElement);
+      return card;
+    }
+
+    function renderMetrics(summary) {
+      elements.metrics.replaceChildren();
+      if (!summary) {
+        elements.metrics.append(buildMetric("Planned units", "—", "Waiting for sheet data", icons.units));
+        elements.metrics.append(buildMetric("Plan lines", "—", "Waiting for sheet data", icons.lines));
+        elements.metrics.append(buildMetric("Unique SKUs", "—", "Waiting for sheet data", icons.sku));
+        elements.metrics.append(buildMetric("Delivery windows", "—", "Waiting for sheet data", icons.windows));
+        return;
+      }
+      elements.metrics.append(buildMetric("Planned units", numberFormat.format(summary.total), "Total quantity in this plan", icons.units));
+      elements.metrics.append(buildMetric("Plan lines", numberFormat.format(summary.rows.length), "Rows in the selected sheet tab", icons.lines));
+      elements.metrics.append(buildMetric("Unique SKUs", numberFormat.format(summary.skuCount), summary.buyerCount ? numberFormat.format(summary.buyerCount) + " buyers represented" : "Items represented in this plan", icons.sku));
+      elements.metrics.append(buildMetric("Delivery windows", numberFormat.format(summary.windowHeaders.length || new Set(summary.rows.map(function (row) { return row.WINDOW; }).filter(Boolean)).size), "Across Jan and Feb 2027", icons.windows));
+    }
+
+    function filteredRows(summary) {
+      const query = state.search.trim().toLocaleLowerCase();
+      const activeFilters = state.columnFilters[state.activePlan];
+      let rows = summary.rows.filter(function (row) {
+        const matchesSearch = !query || Object.keys(row).some(function (key) {
+          return String(row[key]).toLocaleLowerCase().includes(query);
+        });
+        const buyerColumn = getBuyerColumn(summary.headers);
+        const matchesBuyer = !state.buyer || (buyerColumn && row[buyerColumn] === state.buyer);
+        const matchesColumnFilters = Object.keys(activeFilters).every(function (column) {
+          return activeFilters[column].includes(row[column] || "");
+        });
+        return matchesSearch && matchesBuyer && matchesColumnFilters;
+      });
+      if (state.sort) {
+        const column = state.sort;
+        const direction = state.sortDirection;
+        rows = rows.slice().sort(function (left, right) {
+          const leftNumber = Number(String(left[column] || "").replace(/,/g, ""));
+          const rightNumber = Number(String(right[column] || "").replace(/,/g, ""));
+          const bothNumeric = left[column] !== "" && right[column] !== "" && Number.isFinite(leftNumber) && Number.isFinite(rightNumber);
+          const comparison = bothNumeric
+            ? leftNumber - rightNumber
+            : String(left[column] || "").localeCompare(String(right[column] || ""), undefined, { numeric: true, sensitivity: "base" });
+          return comparison * direction;
+        });
+      }
+      return rows;
+    }
+
+    function renderBuyerFilter(summary) {
+      const buyerColumn = getBuyerColumn(summary.headers);
+      const selected = state.buyer;
+      elements.buyer.replaceChildren();
+      const allOption = document.createElement("option");
+      allOption.value = "";
+      allOption.textContent = "All buyers";
+      elements.buyer.append(allOption);
+      if (!buyerColumn) {
+        elements.buyer.disabled = true;
+        state.buyer = "";
+        return;
+      }
+      elements.buyer.disabled = false;
+      Array.from(new Set(summary.rows.map(function (row) { return row[buyerColumn]; }).filter(Boolean)))
+        .sort(function (a, b) { return a.localeCompare(b, undefined, { sensitivity: "base" }); })
+        .forEach(function (buyer) {
+          const option = document.createElement("option");
+          option.value = buyer;
+          option.textContent = buyer;
+          elements.buyer.append(option);
+        });
+      if (!summary.rows.some(function (row) { return row[buyerColumn] === selected; })) state.buyer = "";
+      elements.buyer.value = state.buyer;
+    }
+
+    function showPlanError(titleText, message) {
+      const title = document.createElement("strong");
+      title.textContent = titleText;
+      const detail = document.createElement("span");
+      detail.textContent = message + " Check that the Google Sheet is shared with anyone who has the link, then refresh.";
+      const link = document.createElement("a");
+      link.href = PLANS[state.activePlan].sourceUrl;
+      link.target = "_blank";
+      link.rel = "noreferrer";
+      link.textContent = " Open the source sheet";
+      elements.error.replaceChildren(title, detail, link);
+      elements.error.hidden = false;
+    }
+
+    function renderTable(summary) {
+      elements.tableHead.replaceChildren();
+      elements.tableBody.replaceChildren();
+      elements.empty.hidden = true;
+      elements.error.hidden = true;
+
+      if (!summary) {
+        const message = state.errors[state.activePlan];
+        if (message) {
+          showPlanError("Couldn’t load the " + PLANS[state.activePlan].title.toLowerCase(), message);
+        } else {
+          elements.empty.textContent = "Connecting to your Google Sheet…";
+          elements.empty.hidden = false;
+        }
+        elements.planCount.textContent = "No data";
+        elements.resultCount.textContent = "Plan data unavailable";
+        elements.pageLabel.textContent = "Page 1";
+        elements.previous.disabled = true;
+        elements.next.disabled = true;
+        return;
+      }
+
+      const refreshError = state.errors[state.activePlan];
+      if (refreshError) showPlanError("Showing the last available data", refreshError);
+
+      const headerRow = document.createElement("tr");
+      summary.headers.forEach(function (header) {
+        const th = document.createElement("th");
+        if (header === state.sort) th.setAttribute("aria-sort", state.sortDirection > 0 ? "ascending" : "descending");
+        if (header.toLowerCase().includes("total") || header.toLowerCase() === "po qty" || /\b(?:JAN|FEB)\s+W-\d+\b/i.test(header)) {
+          th.classList.add("numeric");
+        }
+        if (header.toLowerCase() !== "sr no") {
+          th.dataset.sort = header;
+          th.title = "Sort by " + header;
+        }
+        const content = document.createElement("div");
+        content.className = "header-content";
+        const label = document.createElement("span");
+        label.className = "header-label";
+        label.textContent = header;
+        const filterButton = document.createElement("button");
+        filterButton.className = "column-filter-button";
+        filterButton.type = "button";
+        filterButton.dataset.filterColumn = header;
+        filterButton.setAttribute("aria-label", "Filter by " + header);
+        filterButton.title = "Filter by " + header;
+        if (Object.prototype.hasOwnProperty.call(state.columnFilters[state.activePlan], header)) {
+          filterButton.classList.add("active");
+          filterButton.setAttribute("aria-pressed", "true");
+        } else {
+          filterButton.setAttribute("aria-pressed", "false");
+        }
+        filterButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5h16l-6.2 7.1v5.3l-3.6 1.8v-7.1z"/></svg>';
+        content.append(label, filterButton);
+        th.append(content);
+        headerRow.append(th);
+      });
+      elements.tableHead.append(headerRow);
+
+      const rows = filteredRows(summary);
+      const pageCount = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+      state.page = Math.min(state.page, pageCount);
+      const visibleRows = rows.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE);
+      const numericColumns = new Set(summary.headers.filter(function (header) {
+        return /(?:total|qty)/i.test(header) || /\b(?:JAN|FEB)\s+W-\d+\b/i.test(header);
+      }));
+      const buyerColumn = getBuyerColumn(summary.headers);
+
+      visibleRows.forEach(function (row) {
+        const tr = document.createElement("tr");
+        summary.headers.forEach(function (header) {
+          const td = document.createElement("td");
+          const value = row[header] || "";
+          td.textContent = value;
+          if (numericColumns.has(header)) {
+            td.classList.add("quantity");
+            if (header === summary.quantityColumn) td.classList.add("total");
+            const parsed = Number(String(value).replace(/,/g, ""));
+            if (value && Number.isFinite(parsed)) td.textContent = numberFormat.format(parsed);
+          }
+          if (header === buyerColumn) td.classList.add("buyer");
+          if (value.length > 50) td.title = value;
+          tr.append(td);
+        });
+        elements.tableBody.append(tr);
+      });
+
+      elements.planCount.textContent = numberFormat.format(rows.length) + (rows.length === 1 ? " row" : " rows");
+      elements.resultCount.textContent = rows.length
+        ? "Showing " + numberFormat.format((state.page - 1) * PAGE_SIZE + 1) + "–" + numberFormat.format(Math.min(state.page * PAGE_SIZE, rows.length)) + " of " + numberFormat.format(rows.length) + " rows"
+        : "No rows match your search";
+      elements.pageLabel.textContent = "Page " + state.page + " of " + pageCount;
+      elements.previous.disabled = state.page <= 1;
+      elements.next.disabled = state.page >= pageCount;
+      if (!rows.length) {
+        elements.empty.textContent = "No rows match your search or buyer filter.";
+        elements.empty.hidden = false;
+      }
+    }
+
+    function updateFilterSelectionCount() {
+      const filter = state.openFilter;
+      if (!filter) return;
+      const selectedCount = filter.selected.size;
+      if (selectedCount === filter.values.length) {
+        elements.filterSelectionCount.textContent = "All " + selectedCount + " values selected";
+      } else {
+        elements.filterSelectionCount.textContent = selectedCount + " of " + filter.values.length + " selected";
+      }
+    }
+
+    function renderFilterOptions() {
+      const filter = state.openFilter;
+      if (!filter) return;
+      const query = elements.filterSearch.value.trim().toLocaleLowerCase();
+      const visibleValues = filter.values.filter(function (value) {
+        return (value || "(Blank)").toLocaleLowerCase().includes(query);
+      });
+      elements.filterValues.replaceChildren();
+      if (!visibleValues.length) {
+        const empty = document.createElement("div");
+        empty.className = "filter-no-values";
+        empty.textContent = "No values match your search.";
+        elements.filterValues.append(empty);
+      } else {
+        visibleValues.forEach(function (value) {
+          const label = document.createElement("label");
+          label.className = "filter-value-option";
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.value = value;
+          checkbox.checked = filter.selected.has(value);
+          checkbox.addEventListener("change", function () {
+            if (checkbox.checked) filter.selected.add(value);
+            else filter.selected.delete(value);
+            updateFilterSelectionCount();
+          });
+          const valueLabel = document.createElement("span");
+          valueLabel.textContent = value || "(Blank)";
+          label.append(checkbox, valueLabel);
+          elements.filterValues.append(label);
+        });
+      }
+      updateFilterSelectionCount();
+    }
+
+    function closeColumnFilter(returnFocus) {
+      if (!state.openFilter) return;
+      const trigger = state.openFilter.trigger;
+      state.openFilter = null;
+      elements.filterPanel.hidden = true;
+      if (returnFocus && trigger && trigger.isConnected) trigger.focus();
+    }
+
+    function openColumnFilter(column, trigger) {
+      const summary = getPlanSummary(state.activePlan);
+      if (!summary) return;
+      const values = Array.from(new Set(summary.rows.map(function (row) { return row[column] || ""; })))
+        .sort(function (left, right) {
+          if (left === "") return 1;
+          if (right === "") return -1;
+          return left.localeCompare(right, undefined, { numeric: true, sensitivity: "base" });
+        });
+      const configured = state.columnFilters[state.activePlan][column];
+      state.openFilter = {
+        plan: state.activePlan,
+        column: column,
+        values: values,
+        selected: new Set(configured === undefined ? values : configured.filter(function (value) { return values.includes(value); })),
+        trigger: trigger
+      };
+      elements.filterPanelTitle.textContent = "Filter " + column;
+      elements.filterSearch.value = "";
+      renderFilterOptions();
+      elements.filterPanel.hidden = false;
+
+      const triggerBounds = trigger.getBoundingClientRect();
+      const panelBounds = elements.filterPanel.getBoundingClientRect();
+      const margin = 12;
+      const viewportWidth = document.documentElement.clientWidth;
+      const viewportHeight = document.documentElement.clientHeight;
+      const left = Math.max(margin, Math.min(triggerBounds.left, viewportWidth - panelBounds.width - margin));
+      const opensAbove = triggerBounds.bottom + panelBounds.height + 8 > viewportHeight - margin;
+      const preferredTop = opensAbove ? triggerBounds.top - panelBounds.height - 6 : triggerBounds.bottom + 6;
+      const top = Math.max(margin, Math.min(preferredTop, viewportHeight - panelBounds.height - margin));
+      elements.filterPanel.style.left = left + "px";
+      elements.filterPanel.style.top = top + "px";
+    }
+
+    function selectVisibleFilterValues(shouldSelect) {
+      if (!state.openFilter) return;
+      elements.filterValues.querySelectorAll("input[type=checkbox]").forEach(function (checkbox) {
+        const value = checkbox.value;
+        checkbox.checked = shouldSelect;
+        if (shouldSelect) state.openFilter.selected.add(value);
+        else state.openFilter.selected.delete(value);
+      });
+      updateFilterSelectionCount();
+    }
+
+    function render() {
+      const plan = PLANS[state.activePlan];
+      const summary = getPlanSummary(state.activePlan);
+      elements.planTitle.textContent = plan.title;
+      elements.planDescription.textContent = plan.description;
+      elements.tableCaption.textContent = plan.caption;
+      renderMetrics(summary);
+      if (summary) renderBuyerFilter(summary);
+      renderTable(summary);
+      document.querySelectorAll(".nav-button").forEach(function (button) {
+        const active = button.dataset.plan === state.activePlan;
+        button.classList.toggle("active", active);
+        if (active) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+      });
+    }
+
+    document.querySelectorAll(".nav-button").forEach(function (button) {
+      button.addEventListener("click", function () {
+        state.activePlan = button.dataset.plan;
+        state.search = "";
+        state.buyer = "";
+        state.sort = null;
+        state.sortDirection = 1;
+        state.page = 1;
+        elements.search.value = "";
+        render();
+      });
+    });
+
+    elements.search.addEventListener("input", function () {
+      state.search = elements.search.value;
+      state.page = 1;
+      render();
+      elements.search.focus();
+    });
+
+    elements.buyer.addEventListener("change", function () {
+      state.buyer = elements.buyer.value;
+      state.page = 1;
+      render();
+    });
+
+    elements.tableHead.addEventListener("click", function (event) {
+      const filterButton = event.target.closest("button[data-filter-column]");
+      if (filterButton) {
+        const column = filterButton.dataset.filterColumn;
+        if (state.openFilter && state.openFilter.column === column && state.openFilter.plan === state.activePlan) {
+          closeColumnFilter(false);
+        } else {
+          openColumnFilter(column, filterButton);
+        }
+        return;
+      }
+      const header = event.target.closest("th[data-sort]");
+      if (!header) return;
+      if (state.sort === header.dataset.sort) state.sortDirection *= -1;
+      else {
+        state.sort = header.dataset.sort;
+        state.sortDirection = 1;
+      }
+      state.page = 1;
+      render();
+    });
+
+    elements.previous.addEventListener("click", function () {
+      state.page -= 1;
+      render();
+    });
+
+    elements.next.addEventListener("click", function () {
+      state.page += 1;
+      render();
+    });
+
+    elements.refresh.addEventListener("click", refreshPlans);
+    elements.filterSearch.addEventListener("input", renderFilterOptions);
+    elements.selectVisible.addEventListener("click", function () { selectVisibleFilterValues(true); });
+    elements.clearVisible.addEventListener("click", function () { selectVisibleFilterValues(false); });
+    elements.filterPanelClose.addEventListener("click", function () { closeColumnFilter(true); });
+    elements.clearColumnFilter.addEventListener("click", function () {
+      if (!state.openFilter) return;
+      delete state.columnFilters[state.openFilter.plan][state.openFilter.column];
+      closeColumnFilter(false);
+      state.page = 1;
+      render();
+    });
+    elements.applyColumnFilter.addEventListener("click", function () {
+      if (!state.openFilter) return;
+      const filter = state.openFilter;
+      if (filter.selected.size === filter.values.length) {
+        delete state.columnFilters[filter.plan][filter.column];
+      } else {
+        state.columnFilters[filter.plan][filter.column] = filter.values.filter(function (value) {
+          return filter.selected.has(value);
+        });
+      }
+      closeColumnFilter(false);
+      state.page = 1;
+      render();
+    });
+    document.addEventListener("pointerdown", function (event) {
+      if (!state.openFilter || elements.filterPanel.contains(event.target) || event.target.closest(".column-filter-button")) return;
+      closeColumnFilter(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") closeColumnFilter(true);
+    });
+    document.querySelector(".table-scroll").addEventListener("scroll", function () {
+      closeColumnFilter(false);
+    }, { passive: true });
+    window.addEventListener("resize", function () { closeColumnFilter(false); });
+    elements.themeToggle.addEventListener("click", function () {
+      applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+    });
+
+    render();
+    applyTheme(document.documentElement.dataset.theme || "light");
+    refreshPlans();
+  </script>
+</body>
+</html>
